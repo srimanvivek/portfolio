@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vivek | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<pre id="boot" title="Click to skip"></pre>
+<canvas id="bg"></canvas><canvas id="rain"></canvas>
+
+<nav id="nav">
+  <a class="logo" id="logo" href="#home">vivek<span>.dev</span></a>
+  <div class="links">
+    <!-- Pages inside THIS file -->
+    <a href="#home" data-v="home">🏠 Home</a>
+    <a href="#about" data-v="about">👤 About</a>
+    <a href="#resume" data-v="resume">📄 Resume</a>
+    <!-- Separate pages: their file names are set in CONFIG.pages at the top of script.js -->
+    <a href="404.html" data-page="projects">🛠️ Projects</a>
+    <a href="404.html" data-page="achievements">🏆 Achievements</a>
+    <a href="404.html" data-page="story">📖 Story Time</a>
+    <a href="404.html" data-page="playlist">🎧 Playlist</a>
+  </div>
+  <div class="tools">
+    <button id="thm" title="Change colour theme">🎨</button>
+    <button id="snd" title="Play / pause background music">🔇</button>
+    <button id="mnu" title="Menu" aria-label="Menu">☰</button>
+  </div>
+</nav>
+
+<main>
+<!-- ================= HOME ================= -->
+<section class="view" id="home">
+  <div class="hero">
+    <div class="hero-in" id="heroIn">
+      <p class="mono dim">&gt; initializing portfolio... <b class="ok">done</b></p>
+      <h1>Hi, I'm <span class="glow">Vivek</span></h1>
+      <p class="role mono"><span id="typed"></span><i class="cur"></i></p>
+      <p class="lead">I build things with code and circuits, from C++ programs to Arduino and robotics projects.</p>
+      <div class="cta">
+        <a class="btn" href="#about">Who am I</a>
+        <a class="btn ghost" href="404.html" data-page="projects">See my projects</a> <!-- LINK HERE: Projects page -->
+      </div>
+      <div class="social">
+        <a href="mailto:srimanvivek@gmail.com">✉ Email</a>
+        <a href="https://www.instagram.com/sriman_vivek/" target="_blank" rel="noopener">📸 Instagram</a>
+        <a data-yt href="https://www.youtube.com/@hitechvivek6885" target="_blank" rel="noopener">▶ YouTube</a>
+      </div>
+      <p class="mono now">🕒 <span id="clock"></span> &nbsp;|&nbsp; Currently: JEE Main prep + building with Arduino</p>
+    </div>
+    <!-- PHOTOS: set the file names in CONFIG.photos at the top of script.js -->
+    <div class="pic hexp big" data-t="YOUR PHOTO" data-cap="Vivek | student, maker" data-slot="hero"><i class="orbit"></i></div>
+  </div>
+
+  <div class="wrap">
+    <h2 class="zoom">Let me introduce myself</h2>
+    <div class="intro zoom">
+      <div class="term">
+        <div class="bar"><i></i><i></i><i></i><em>vivek@portfolio:~ (type "help")</em></div>
+        <div id="tout"></div>
+        <div class="tline"><b class="ok">$</b><input id="tin" autocomplete="off" spellcheck="false" aria-label="Terminal input" placeholder="try: help"></div>
+      </div>
+      <div class="pic circp" data-t="PHOTO 2" data-cap="in my element" data-slot="intro"></div>
+    </div>
+
+    <h2 class="zoom">Explore more</h2>
+    <div class="gallery zoom ex2">
+      <!-- LINK HERE: each card opens its own separate page -->
+      <a class="card ex" href="404.html" data-page="projects"><div class="ic">🛠️</div><b>Projects</b><span>Arduino builds, robots and code</span></a>
+      <a class="card ex" href="404.html" data-page="achievements"><div class="ic">🏆</div><b>Achievements</b><span>Badges, wins and lessons</span></a>
+      <a class="card ex" href="404.html" data-page="story"><div class="ic">📖</div><b>Story Time</b><span>My road from a village in Nawada</span></a>
+      <a class="card ex" href="404.html" data-page="playlist"><div class="ic">🎧</div><b>Playlist</b><span>What I listen to while I build</span></a>
+    </div>
+
+    <h2 class="zoom">Let's talk</h2>
+    <div class="grid2 zoom">
+      <div>
+        <p>I'm a little introverted, and I'm working on my communication and social skills. So if you like tech, robotics or just a good chat, say hi. I'd love to hear from you.</p>
+        <p class="dim">Pick a conversation starter:</p>
+        <div class="chips" id="starters"></div>
+        <p style="margin-top:18px"><button class="btn ghost" id="like">❤ 0</button> <span class="dim mono" style="font-size:12px">likes (saved on this device only)</span></p>
+      </div>
+      <!-- CONTACT FORM: sends to your email through Web3Forms (free) -->
+      <form class="card" id="cf" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="76706314-d93a-4d8a-ad1a-676b2dcc36ca">
+        <input type="hidden" name="subject" value="New message from your portfolio">
+        <input type="hidden" name="from_name" value="Vivek Portfolio">
+        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+        <input name="name" placeholder="Your name" required>
+        <input name="email" type="email" placeholder="Your email" required>
+        <textarea name="message" id="msg" rows="4" placeholder="Your message" required></textarea>
+        <button class="btn" type="submit">Send message</button>
+        <p id="cfs" class="mono" style="margin:0;font-size:13px"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="view" id="about">
+  <div class="wrap">
+    <h1 class="zoom">Who <span class="glow">am I</span></h1>
+    <div class="intro zoom about-intro">
+      <div>
+        <p>I'm Vivek, a Class 11 student on the CBSE curriculum, preparing for JEE Main. I grew up in a village in Nawada district and finished my 10th at Ramakrishna Mission Vidyapith, Purulia, with 96% in the West Bengal board exams.</p>
+        <p>When I'm not studying, you'll find me at my workbench with an Arduino, an ESP32 or a sketchbook, turning ideas into things that blink, beep and move. I like to understand how something works, then build my own version of it.</p>
+        <p class="quote mono">"Build it, break it, fix it, learn it."</p>
+      </div>
+      <div class="pic hexp" data-t="YOUR PHOTO" data-cap="the maker" data-slot="about"></div>
+    </div>
+
+    <h2 class="zoom">My school</h2>
+    <div class="card zoom school">
+      <div class="pic sqp" data-t="SCHOOL PHOTO" data-slot="school"></div>
+      <div>
+        <h3>Ramakrishna Mission Vidyapith, Purulia</h3>
+        <p>A residential school for boys in Purulia, West Bengal, run by the Ramakrishna Mission on the Gurukula system. It was founded in 1957 by Swami Hiranmayananda to put some of Swami Vivekananda's educational ideas into practice.</p>
+        <div class="chips"><span>Founded 1957</span><span>Residential</span><span>Bengali + English medium</span><span>Vivekananda Regiment</span><span>Best School Award 2018</span></div>
+      </div>
+    </div>
+
+    <h2 class="zoom">Skills (click a card)</h2>
+    <div class="flips zoom" id="flips"></div>
+    <div class="grid2 zoom" style="margin-top:18px">
+      <div class="card" id="bars"></div>
+      <div class="card"><svg id="radar" viewBox="-170 -140 340 280"></svg></div>
+    </div>
+
+    <h2 class="zoom">Tools I use</h2>
+    <div class="chips zoom" id="tools"></div>
+
+    <h2 class="zoom">Learning roadmap</h2>
+    <div class="card zoom" id="road"></div>
+
+    <h2 class="zoom">A day in my life (sample routine)</h2>
+    <p class="dim zoom">The highlighted block is what I'd be doing right now.</p>
+    <div class="timeline zoom" id="day"></div>
+
+    <h2 class="zoom">Gallery</h2>
+    <div class="gallery zoom snap">
+      <div class="pic sqp" data-t="PHOTO 1" data-slot="g1"></div>
+      <div class="pic sqp" data-t="PHOTO 2" data-slot="g2"></div>
+      <div class="pic sqp" data-t="PHOTO 3" data-slot="g3"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RESUME ================= -->
+<section class="view" id="resume">
+  <div class="wrap">
+    <h1 class="zoom">My <span class="glow">Resume</span></h1>
+    <div class="resume zoom">
+      <div class="pic circp" data-t="PHOTO" data-slot="resume"></div>
+      <div>
+        <h3>Vivek</h3>
+        <p class="mono dim">Student | Coder | Maker</p>
+        <p class="mono">✉ srimanvivek@gmail.com<br>📸 @sriman_vivek &nbsp; ▶ hitech vivek</p>
+        <!-- RESUME PDF: set the file name in CONFIG.resume at the top of script.js -->
+        <a class="btn" data-resume href="resume.pdf" download="Vivek_Resume.pdf">⬇ Download PDF</a>
+        <button class="btn ghost" onclick="print()">🖨 Print this page</button>
+      </div>
+    </div>
+    <h2 class="zoom">Education</h2>
+    <div class="timeline zoom">
+      <div><b>Class 11, CBSE curriculum</b><span>Currently studying | preparing for JEE Main</span></div>
+      <div><b>Class 10, West Bengal Board: 96%</b><span>Ramakrishna Mission Vidyapith, Purulia</span></div>
+    </div>
+    <h2 class="zoom">Events and competitions</h2>
+    <p class="dim zoom">I've won some, lost some, and learned from every one of them.</p>
+    <div class="timeline zoom">
+      <div><b>Techniche, IIT Guwahati</b><span>Technical fest: robotics and electronics</span></div>
+      <div><b>TechExpo</b><span>Project exhibition and technical events</span></div>
+      <div><b>Techlavya, RKMGEC</b><span>Technical fest</span></div>
+      <div><b>District-level science seminar, Purulia</b><span>Science presentation</span></div>
+      <div><b>And many more</b><span>Science exhibitions, quizzes, project showcases, art and craft events</span></div>
+    </div>
+    <h2 class="zoom">Skills</h2>
+    <div class="zoom">
+      <p class="mono dim">Programming</p><div class="chips"><span>C++</span><span>Java</span></div>
+      <p class="mono dim" style="margin-top:14px">Microcontrollers</p><div class="chips"><span>Arduino Nano</span><span>Arduino Uno</span><span>Arduino Mega</span><span>ESP32</span><span>STM32</span></div>
+      <p class="mono dim" style="margin-top:14px">Hardware</p><div class="chips"><span>Electronics</span><span>Sensors and modules</span><span>SPI</span><span>I2C</span><span>Robotics</span></div>
+      <p class="mono dim" style="margin-top:14px">Beyond tech</p><div class="chips"><span>Art and craft</span><span>Drawing</span><span>Problem solving</span></div>
+    </div>
+    <h2 class="zoom">Certificates (click to enlarge)</h2>
+    <div class="gallery zoom snap">
+      <div class="pic sqp" data-cert="1" data-t="CERTIFICATE 1" data-slot="c1"></div>
+      <div class="pic sqp" data-cert="2" data-t="CERTIFICATE 2" data-slot="c2"></div>
+      <div class="pic sqp" data-cert="3" data-t="CERTIFICATE 3" data-slot="c3"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div id="modal"><div class="mbox"><button id="mx">✕</button><div id="mb"></div></div></div>
+<footer class="mono dim">© Vivek | built with HTML, CSS and JavaScript | tip: type "secret" in the terminal</footer>
+<script src="script.js"></script>
+</body>
+</html>
