@@ -1,0 +1,152 @@
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* ================= EDIT YOUR DATA HERE ================= */
+const MUSIC_SRC='music/soft-tune.mp3'; // <-- PUT YOUR MUSIC FILE HERE (make a "music" folder next to index.html)
+const roles=['Student','C++ and Java coder','Electronics tinkerer','Robotics enthusiast'];
+const skills=[['C++',70,'Logic building, DSA and problem solving.'],['Java',60,'Object-oriented programming basics.'],['Microcontrollers',80,'Arduino Nano, Uno and Mega, ESP32 and STM32.'],['Electronics',75,'Sensors, displays, buzzers, relays, SPI and I2C.'],['Robotics',65,'Robots and prototypes for competitions.'],['Art and craft',70,'Drawing and craft keep my creative side active.'],['Problem solving',80,'Breaking big problems into small ones.']];
+const tools=['Linux','Terminal','VS Code','Arduino IDE','PlatformIO','Git and GitHub','Tinkercad','Fritzing','STM32CubeIDE','Adafruit libraries'];
+const road=[['DSA in C++',40],['Java OOP',35],['ESP32 and STM32',55],['Robotics',30]];
+const day=[[5.5,'05:30','Boot sequence','Wake up, stretch, quick walk. No phone until the brain loads.'],[6.5,'06:30','Fuel up','Breakfast and get ready.'],[8,'08:00','School mode','Classes on the CBSE syllabus.'],[14,'14:00','Cache flush','Lunch and a short rest.'],[15,'15:00','JEE grind','Physics, chemistry and maths problems.'],[18,'18:00','Maker hour','Arduino, ESP32 and sensors on the bench.'],[20,'20:00','Code and compile','C++ and Java practice.'],[21.5,'21:30','Sketch time','Drawing, craft, or a video for the channel.'],[22.5,'22:30','Shutdown','Plan tomorrow and sleep.']];
+const starters=['Hi, I liked your portfolio!','Can we talk about robotics?','Tips for JEE Main?','Let us build something together'];
+const certs=[1,2,3]; // used for the enlarge window
+/* ======================================================== */
+
+/* Theme */
+const TH=[['#38e8ff','#ffb347'],['#5dff9c','#ffd166'],['#b794ff','#ff7ab6']];let ti=+store.get('th')||0;
+function theme(n){ti=n%TH.length;const r=document.documentElement.style;r.setProperty('--cy',TH[ti][0]);r.setProperty('--am',TH[ti][1]);store.set('th',ti)}
+theme(ti);$('#thm').onclick=()=>theme(ti+1);
+
+/* Background music: the speaker button plays / pauses it */
+const bgm=new Audio(MUSIC_SRC);bgm.loop=true;bgm.volume=.35;bgm.preload='none';
+$('#snd').onclick=()=>{
+  if(bgm.paused)bgm.play().then(()=>$('#snd').textContent='🔊').catch(()=>modal(`<h3>Music not found</h3><p>Put your tune at <b class="mono">${MUSIC_SRC}</b> or change <b class="mono">MUSIC_SRC</b> at the top of script.js.</p>`));
+  else{bgm.pause();$('#snd').textContent='🔇'}
+};
+
+/* Pages inside this file */
+const V=['home','about','resume'];
+function route(){
+  const id=V.includes(location.hash.slice(1))?location.hash.slice(1):'home';
+  $$('.view').forEach(v=>v.classList.toggle('active',v.id===id));
+  $$('.links a[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===id));
+  scrollTo(0,0);setTimeout(()=>{animate();update()},60);
+}
+addEventListener('hashchange',route);
+
+/* Typing role + clock */
+let ri=0,ci=0,del=false;
+(function type(){const w=roles[ri];$('#typed').textContent=w.slice(0,ci);
+  if(!del&&ci++===w.length){del=true;return setTimeout(type,1400)}
+  if(del&&--ci<0){del=false;ci=0;ri=(ri+1)%roles.length}
+  setTimeout(type,del?40:90)})();
+setInterval(()=>$('#clock').textContent=new Date().toLocaleTimeString(),1000);
+
+/* Photo frames. To show a picture, set data-img="photos/me.jpg" on the .pic element in index.html */
+$$('.pic').forEach(p=>{
+  p.insertAdjacentHTML('afterbegin',`<div class="ring"></div><div class="photo">${p.dataset.img?`<img src="${p.dataset.img}" alt="${p.dataset.t||''}">`:`<span>${p.dataset.t||'YOUR PHOTO'}</span>`}</div>`);
+  if(p.dataset.cap)p.insertAdjacentHTML('beforeend',`<span class="cap">● ${p.dataset.cap}</span>`);
+  p.onmousemove=e=>{const r=p.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;p.style.transform=`perspective(600px) rotateY(${x*14}deg) rotateX(${-y*14}deg)`};
+  p.onmouseleave=()=>p.style.transform='';
+});
+
+/* Render sections */
+const barRow=(n,v)=>`<div class="bar-row mono">${n} <span class="dim">${v}%</span><div class="track"><div class="fill" data-w="${v}"></div></div></div>`;
+$('#bars').innerHTML=skills.map(s=>barRow(s[0],s[1])).join('');
+$('#road').innerHTML=road.map(r=>barRow(r[0],r[1])).join('');
+$('#flips').innerHTML=skills.map(s=>`<div class="fl"><b>${s[0]}</b><p>${s[2]}</p></div>`).join('');
+$('#tools').innerHTML=tools.map(t=>`<span>${t}</span>`).join('');
+$('#starters').innerHTML=starters.map(s=>`<span class="pick">${s}</span>`).join('');
+(function radar(){const R=100,n=skills.length,pt=(i,r)=>[Math.sin(i*2*Math.PI/n)*r,-Math.cos(i*2*Math.PI/n)*r];
+  let s=[.25,.5,.75,1].map(k=>`<polygon points="${skills.map((_,i)=>pt(i,R*k).join(',')).join(' ')}" fill="none" stroke="#1f3358"/>`).join('');
+  s+=`<polygon points="${skills.map((x,i)=>pt(i,R*x[1]/100).join(',')).join(' ')}" style="fill:var(--cy);fill-opacity:.2;stroke:var(--cy)" stroke-width="2"/>`;
+  s+=skills.map((x,i)=>{const[a,b]=pt(i,R+18);return `<text x="${a}" y="${b}" fill="#7f93b5" font-size="10" text-anchor="middle" font-family="monospace">${x[0]}</text>`}).join('');
+  $('#radar').innerHTML=s})();
+
+/* Daily routine: highlights the block that matches the current time */
+function drawDay(){const d=new Date(),h=d.getHours()+d.getMinutes()/60;
+  let k=day.length-1;if(h>=day[0][0])k=day.map(x=>x[0]).filter(s=>s<=h).length-1;
+  $('#day').innerHTML=day.map((x,i)=>`<div class="${i==k?'now':''}"><b>${x[1]} | ${x[2]}</b><span>${x[3]}</span></div>`).join('')}
+drawDay();setInterval(drawDay,60000);
+
+/* Modal */
+function modal(h){$('#mb').innerHTML=h;$('#modal').classList.add('on')}
+$('#mx').onclick=()=>$('#modal').classList.remove('on');
+$('#modal').onclick=e=>{if(e.target.id=='modal')$('#modal').classList.remove('on')};
+
+/* Clicks */
+let likes=+store.get('likes')||0;$('#like').textContent='❤ '+likes;
+document.addEventListener('click',e=>{
+  const g=s=>e.target.closest(s);let x;
+  if(x=g('[data-cert]'))modal(`<div class="pic sqp" style="width:100%;aspect-ratio:4/3" data-t="CERTIFICATE ${x.dataset.cert}"><div class="ring"></div><div class="photo">${x.dataset.img?`<img src="${x.dataset.img}">`:`<span>CERTIFICATE ${x.dataset.cert}: add your image</span>`}</div></div>`);
+  else if(x=g('.fl'))x.classList.toggle('open');
+  else if(x=g('#starters .pick'))$('#msg').value=x.textContent;
+  else if(g('#like')){likes++;store.set('likes',likes);$('#like').textContent='❤ '+likes}
+});
+
+/* Contact form: sends through Web3Forms and stays on the page */
+$('#cf').addEventListener('submit',async e=>{
+  e.preventDefault();const f=e.target,s=$('#cfs'),b=$('button[type=submit]',f);
+  b.disabled=true;s.style.color='var(--mut)';s.textContent='Sending...';
+  try{
+    const r=await fetch(f.action,{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)}),d=await r.json();
+    if(d.success){s.style.color='#5dff9c';s.textContent='Thanks! Your message is on its way. I will reply soon.';f.reset()}
+    else throw new Error(d.message)
+  }catch(err){s.style.color='#ff7a7a';s.textContent='Could not send. Please email srimanvivek@gmail.com directly.'}
+  b.disabled=false;
+});
+
+/* Terminal */
+const out=$('#tout'),say=t=>{out.textContent+=t+'\n';out.scrollTop=out.scrollHeight};
+const CMD={
+ help:()=>'about  school  skills  explore  contact  social  theme  clear  secret',
+ about:()=>'Vivek: student, coder and maker from a village in Nawada. Into C++, Java, electronics and robotics.',
+ school:()=>'Ramakrishna Mission Vidyapith, Purulia. Class 10 with 96% (West Bengal Board).',
+ skills:()=>skills.map(s=>s[0].padEnd(16)+'#'.repeat(s[1]/10)+' '+s[1]+'%').join('\n'),
+ explore:()=>'Projects, Achievements, Story Time and Playlist: use the top menu.',
+ contact:()=>'srimanvivek@gmail.com',
+ social:()=>'Instagram: sriman_vivek\nYouTube: hitech vivek',
+ theme:()=>{theme(ti+1);return 'Theme changed.'},
+ clear:()=>{out.textContent='';return ''},
+ secret:()=>{rain();return 'Wake up, Vivek...'}
+};
+say('Welcome! Type "help" to see commands.');
+$('#tin').addEventListener('keydown',e=>{if(e.key!='Enter')return;const c=e.target.value.trim().toLowerCase();e.target.value='';if(!c)return;say('$ '+c);const r=CMD[c]?CMD[c]():`command not found: ${c}. Type "help".`;if(r)say(r)});
+
+/* Easter egg: click the logo 5 times, or enter the Konami code */
+function rain(){const c=$('#rain'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const cols=Array(Math.floor(c.width/16)).fill(0);let n=0;
+  const t=setInterval(()=>{x.fillStyle='rgba(7,13,26,.12)';x.fillRect(0,0,c.width,c.height);x.fillStyle=TH[ti][0];x.font='14px monospace';
+    cols.forEach((y,i)=>{x.fillText(String.fromCharCode(0x30A0+Math.random()*96),i*16,y*16);cols[i]=y*16>c.height&&Math.random()>.97?0:y+1});
+    if(++n>180){clearInterval(t);x.clearRect(0,0,c.width,c.height)}},33)}
+let lc=0;$('#logo').addEventListener('click',()=>{if(++lc==5){lc=0;rain()}});
+const K=[38,38,40,40,37,39,37,39,66,65];let ki=0;addEventListener('keydown',e=>{ki=e.keyCode==K[ki]?ki+1:0;if(ki==K.length){ki=0;rain()}});
+
+/* Scroll effects */
+function animate(){$$('.view.active .fill').forEach(f=>{f.style.width='0';setTimeout(()=>f.style.width=f.dataset.w+'%',100)})}
+function update(){
+  const vh=innerHeight,y=scrollY,h=$('#heroIn');
+  if(h){const k=Math.min(y/vh,1);h.style.transform=`scale(${1-k*.25})`;h.style.opacity=1-k*.8}
+  $$('.view.active .zoom').forEach(e=>{const r=e.getBoundingClientRect(),d=Math.min(Math.abs(r.top+r.height/2-vh/2)/vh,1);e.style.transform=`scale(${1-d*.14})`;e.style.opacity=1-d*.7});
+  $$('.view.active .timeline').forEach(t=>{const r=t.getBoundingClientRect();t.style.setProperty('--p',Math.max(0,Math.min(100,(vh*.7-r.top)/r.height*100))+'%')});
+}
+addEventListener('scroll',update,{passive:true});addEventListener('resize',update);
+
+/* Network background */
+const cv=$('#bg'),cx=cv.getContext('2d');let PT=[],m={x:-999,y:-999};
+function size(){cv.width=innerWidth;cv.height=innerHeight;PT=Array.from({length:Math.min(90,innerWidth/14)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,vx:(Math.random()-.5)*.5,vy:(Math.random()-.5)*.5}))}
+addEventListener('resize',size);addEventListener('mousemove',e=>{m.x=e.clientX;m.y=e.clientY});size();
+(function loop(){cx.clearRect(0,0,cv.width,cv.height);
+  PT.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>cv.width)p.vx*=-1;if(p.y<0||p.y>cv.height)p.vy*=-1;
+    cx.fillStyle=cx.strokeStyle=TH[ti][0];cx.globalAlpha=.8;cx.fillRect(p.x,p.y,2,2);
+    for(let j=i+1;j<PT.length;j++){const q=PT[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<120){cx.globalAlpha=.18*(1-d/120);cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.stroke()}}
+    const dm=Math.hypot(p.x-m.x,p.y-m.y);if(dm<150){cx.strokeStyle=TH[ti][1];cx.globalAlpha=.5*(1-dm/150);cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(m.x,m.y);cx.stroke()}});
+  requestAnimationFrame(loop)})();
+
+/* Boot screen */
+(function boot(){const b=$('#boot'),L=['> booting vivek.dev ...','> loading skills ........ ok','> loading tools ......... ok','> connecting to world ... ok','> welcome.'];
+  let seen;try{seen=sessionStorage.getItem('boot')}catch(e){}
+  const end=()=>{b.classList.add('off');try{sessionStorage.setItem('boot',1)}catch(e){}};
+  if(seen){b.remove();return}
+  L.forEach((l,i)=>setTimeout(()=>b.textContent+=l+'\n',i*380));setTimeout(end,2300);b.onclick=end})();
+
+route();
