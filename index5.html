@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070d1a">
+<title>Playlist | Vivek</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="playlist.css">
+
+<script>
+/* #####################################################################
+   EDIT ONLY THIS BLOCK: your playlists and songs
+   #####################################################################
+   HOW IT WORKS
+   - Put your song files inside the "songs" folder (or paste a full https link as src).
+   - title: the song name you want to show. Leave '' to use the file name.
+   - TO ADD A SONG: copy one { title:'', src:'' }, line and paste it below the last song.
+   - TO ADD A PLAYLIST: copy a whole { name:..., songs:[...] }, block, paste it after
+     the last playlist (before the closing ] ) and change the name and songs.
+   - theme: party | bihari | chill | nostalgic | tech  (each one has its own look)
+   ##################################################################### */
+const CONFIG={
+  home:'index.html',        // where the "Home" button goes
+  songFolder:'songs/',      // folder that holds your song files
+
+  playlists:[
+
+   /* ---------- Playlist 1 ---------- */
+    { name:'Party Time', theme:'party', songs:[
+      { title:'tora bin na gujara', src:'song0101.mp3' },
+      { title:'Kajra Mohabbat Wala', src:'song0102.mp3' },
+      { title:'Song 3 name', src:'party-3.mp3' },
+    ]},
+
+    /* ---------- Playlist 2 ---------- */
+    { name:'Bihari Bangers', theme:'bihari', songs:[
+      { title:'Kahe Jalebi ke Tarse Hai Gorki', src:'song0201.mp3' },
+      { title:'Prime Supreme', src:'song0202.mp3' },
+      { title:'Paisa Paisa Karelu', src:'song0203.mp3' },
+    ]},
+
+    /* ---------- Playlist 3 ---------- */
+    { name:'Chill Vibes', theme:'chill', songs:[
+      { title:'Varoon', src:'song0301.mp3' },
+      { title:'UFF', src:'song0302.mp3' },
+      { title:'Ek Ladki Bhigi Bhagi Si', src:'song0303.mp3' },
+    ]},
+
+    /* ---------- Playlist 4 ---------- */
+    { name:'Nostalgic Vibes', theme:'nostalgic', songs:[
+      { title:'Kabhi khusi Kabhi Gam', src:'song0401.mp3' },
+      { title:'Song 2 name', src:'nostalgic-2.mp3' },
+      { title:'Song 3 name', src:'nostalgic-3.mp3' },
+    ]},
+
+  ]
+};
+/* ##################################################################### */
+</script>
+</head>
+<body data-theme="tech">
+<div class="bgfx"></div>
+
+<main class="app">
+  <header class="top">
+    <a class="back mono" id="back" href="index.html">← Home</a>
+    <div class="dd" id="ddP">
+      <button class="ddb mono" id="pbtn" aria-haspopup="listbox"><span class="dim">Playlist:</span> <b id="pname">...</b> ▾</button>
+      <div class="ddl" id="plist" role="listbox"></div>
+    </div>
+  </header>
+
+  <section class="screen" id="screen">
+    <canvas id="vis"></canvas>
+    <div class="meta">
+      <p class="tag mono" id="tag"></p>
+      <div class="disc" id="disc"><span id="emo">🎧</span></div>
+      <h1 id="title">Pick a song</h1>
+      <p class="sub mono" id="sub"></p>
+    </div>
+    <div class="prog mono">
+      <span id="cur">0:00</span>
+      <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Seek">
+      <span id="dur">0:00</span>
+    </div>
+  </section>
+
+  <footer class="ctrl">
+    <div class="dd up songs" id="ddS">
+      <button class="ddb mono" id="sbtn" aria-haspopup="listbox">☰ Songs ▾</button>
+      <div class="ddl" id="slist" role="listbox"></div>
+    </div>
+    <div class="main">
+      <button class="cb" id="prev" aria-label="Previous">⏮</button>
+      <button class="cb big" id="play" aria-label="Play or pause">▶</button>
+      <button class="cb" id="next" aria-label="Next">⏭</button>
+    </div>
+    <div class="vol mono">
+      <button class="cb sm" id="vdn" aria-label="Volume down">−</button>
+      <input type="range" id="vol" min="0" max="100" value="70" aria-label="Volume">
+      <button class="cb sm" id="vup" aria-label="Volume up">+</button>
+    </div>
+  </footer>
+</main>
+
+<audio id="au" preload="metadata" playsinline></audio>
+<noscript><p style="padding:20px;color:#fff">Please turn on JavaScript to use the player.</p></noscript>
+<script src="playlist.js"></script>
+</body>
+</html>
