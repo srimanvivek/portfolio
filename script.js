@@ -17,7 +17,7 @@ const CONFIG={
   youtube:'https://www.youtube.com/@hitechvivek6885',
 
   /* Your separate pages: write the file name of each one. */
-  pages:{projects:'404.html',achievements:'404.html',story:'404.html',playlist:'404.html'},
+  pages:{projects:'404.html',achievements:'404.html',story:'404.html',playlist:'index5.html'},
 
   /* Photos: put the images inside the "photos" folder, then write each file name here.
      Leave '' to keep the placeholder frame. */
