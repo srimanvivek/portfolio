@@ -5,10 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vivek | Portfolio</title>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<script>
+/* Decides whether the intro plays: once per tab, not for #about/#resume links, not with reduced motion. Add ?intro to force it. */
+try{var d=document.documentElement,f=/[?&]intro\b/.test(location.search),skip=sessionStorage.getItem('intro')||(location.hash&&location.hash!=='#home')||matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!f&&skip)d.className+=' no-intro';
+else setTimeout(function(){if(!window.__introOK){d.className+=' no-intro site-in';var i=document.getElementById('intro');if(i)i.remove()}},5000)}catch(e){}
+</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<pre id="boot" title="Click to skip"></pre>
+<div id="intro" role="dialog" aria-label="Welcome">
+  <canvas class="ic" aria-hidden="true"></canvas>
+  <div class="ia"></div>
+  <div class="ir" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i></div>
+  <div class="ip"><div class="iclip"><img class="iimg" alt="Portrait of Vivek"></div></div>
+  <div class="iscan"></div>
+  <div class="ih" aria-live="polite"></div>
+  <div class="icap">
+    <div class="iname" role="heading" aria-level="1" aria-label="Vivek"><span>V</span><span>I</span><span>V</span><span>E</span><span>K</span></div>
+    <div class="itag">still building something unnecessary.</div>
+    <button class="ienter" type="button">Enter portfolio</button>
+  </div>
+  <button class="iskip" type="button">Skip</button>
+</div>
 <canvas id="bg"></canvas><canvas id="rain"></canvas>
 
 <nav id="nav">
@@ -195,7 +214,9 @@
 </main>
 
 <div id="modal"><div class="mbox"><button id="mx">✕</button><div id="mb"></div></div></div>
-<footer class="mono dim">© Vivek | built with HTML, CSS and JavaScript | tip: type "secret" in the terminal</footer>
+<footer class="mono dim">© Vivek | built with HTML, CSS and JavaScript | tip: type "secret" or "intro" in the terminal</footer>
+<script src="intro-photo.js"></script>
+<script src="intro.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
