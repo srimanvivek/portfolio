@@ -204,3 +204,21 @@ html:not(.no-intro) .hero>.pic{animation:ifade 1.2s ease .5s both paused}
 html:not(.no-intro) nav{animation:ifade .9s ease .4s both paused}
 html.site-in .hero-in>*,html.site-in .hero>.pic,html.site-in nav{animation-play-state:running}
 .hero-in>:nth-child(2){--d:1}.hero-in>:nth-child(3){--d:2}.hero-in>:nth-child(4){--d:3}.hero-in>:nth-child(5){--d:4}.hero-in>:nth-child(6){--d:5}.hero-in>:nth-child(7){--d:6}
+
+
+/* ===== Resume viewer ===== */
+#rv{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:#000b;backdrop-filter:blur(6px);padding:max(12px,env(safe-area-inset-top)) 3vw max(12px,env(safe-area-inset-bottom))}
+#rv.on{display:flex}
+html.rv-open{overflow:hidden}
+.rvcard{display:flex;flex-direction:column;width:min(100%,760px);height:100%;max-height:1000px;background:var(--panel);border:1px solid var(--cy);border-radius:16px;overflow:hidden;box-shadow:0 0 40px color-mix(in srgb,var(--cy) 25%,transparent)}
+.rvbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:#0a1226;border-bottom:1px solid var(--line);flex-shrink:0}
+.rvbar .btn{margin:0;padding:8px 16px;font-size:13px}
+.rvtitle{font-size:13px}
+.rvbody{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:14px;background:#0a1226;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.rvpg{position:relative;width:100%;margin:0 auto 14px;background:#fff;border-radius:6px;box-shadow:0 4px 20px #0009;overflow:hidden}
+.rvpg canvas{display:block;width:100%;height:auto}
+.rvpg a{position:absolute;display:block;border-radius:3px}
+.rvpg a:hover{background:#38e8ff2e}
+.rvfail{text-align:center;padding:40px 10px}
+@media(max-width:800px){#rv{padding-left:2vw;padding-right:2vw}.rvbody{padding:8px}.rvbar{padding:8px 10px}.rvbar .btn{padding:8px 12px}}
+@media print{#rv{display:none!important}}
