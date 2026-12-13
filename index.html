@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sriman Vivek | Personal Portfolio</title>
 <meta name="description" content="Official portfolio of Sriman Vivek. Explore my programming, electronics, Arduino, ESP32 and robotics projects, skills and achievements.">
-  <meta name="google-site-verification" content="8oNJZFgF1oZ1GF1e0cCfjbfWS6WD-NjBcNX7tWT0D2s" />
+<meta name="google-site-verification" content="8oNJZFgF1oZ1GF1e0cCfjbfWS6WD-NjBcNX7tWT0D2s" />
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
 <script>
 /* Decides whether the intro plays: once per tab, not for #about/#resume links, not with reduced motion. Add ?intro to force it. */
@@ -181,7 +181,7 @@ else setTimeout(function(){if(!window.__introOK){d.className+=' no-intro site-in
         <p class="mono">✉ srimanvivek@gmail.com<br>📸 @sriman_vivek &nbsp; ▶ hitech vivek</p>
         <!-- RESUME PDF: set the file name in CONFIG.resume at the top of script.js -->
         <a class="btn" data-resume href="resume.pdf" download="Vivek_Resume.pdf">⬇ Download PDF</a>
-        <button class="btn ghost" onclick="print()">🖨 Print this page</button>
+        <button class="btn ghost" id="viewResume" type="button">👁 View Resume</button>
       </div>
     </div>
     <h2 class="zoom">Education</h2>
@@ -215,6 +215,17 @@ else setTimeout(function(){if(!window.__introOK){d.className+=' no-intro site-in
 </section>
 </main>
 
+<!-- RESUME VIEWER: opens when "View Resume" is clicked. The PDF file comes from CONFIG.resume in script.js -->
+<div id="rv" role="dialog" aria-modal="true" aria-label="Resume viewer">
+  <div class="rvcard">
+    <div class="rvbar">
+      <button class="btn ghost" id="rvBack" type="button">← Back</button>
+      <span class="mono dim rvtitle">Resume</span>
+      <a class="btn" data-resume href="Resume.pdf" download>⬇ Download</a>
+    </div>
+    <div class="rvbody" id="rvBody"></div>
+  </div>
+</div>
 <div id="modal"><div class="mbox"><button id="mx">✕</button><div id="mb"></div></div></div>
 <footer class="mono dim">© Vivek | built with HTML, CSS and JavaScript | tip: type "secret" or "intro" in the terminal</footer>
 <script src="intro-photo.js"></script>
