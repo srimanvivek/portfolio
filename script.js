@@ -11,13 +11,13 @@ const CONFIG={
   musicFolder:'music/',
 
   /* Resume PDF: put it next to index.html and write its name. */
-  resume:'404.html',
+  resume:'Resume.pdf',
 
   /* Your YouTube channel link (paste the full link). */
   youtube:'https://www.youtube.com/@hitechvivek6885',
 
   /* Your separate pages: write the file name of each one. */
-  pages:{projects:'404.html',achievements:'404.html',story:'404.html',playlist:'https://srimanvivek.github.io/playlists/'},
+  pages:{projects:'404.html',achievements:'404.html',story:'404.html',playlist:'happyplaylist.vercel.app'},
 
   /* Photos: put the images inside the "photos" folder, then write each file name here.
      Leave '' to keep the placeholder frame. */
@@ -120,6 +120,62 @@ drawDay();setInterval(drawDay,60000);
 function modal(h){$('#mb').innerHTML=h;$('#modal').classList.add('on')}
 $('#mx').onclick=()=>$('#modal').classList.remove('on');
 $('#modal').onclick=e=>{if(e.target.id=='modal')$('#modal').classList.remove('on')};
+
+/* Resume viewer: draws every page of the PDF at the card's width, so there is no sideways scrolling.
+   Links inside the PDF stay clickable. If the preview cannot load, a button opens the PDF in a new tab. */
+const rv=$('#rv'),rvb=$('#rvBody');let rvDone=false,pdfjsP=null;
+const PDFJS='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+function loadPdfJs(){
+  if(window.pdfjsLib)return Promise.resolve();
+  return pdfjsP||(pdfjsP=new Promise((ok,no)=>{const s=document.createElement('script');
+    s.src=PDFJS+'pdf.min.js';
+    s.onload=()=>{pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS+'pdf.worker.min.js';ok()};
+    s.onerror=()=>{pdfjsP=null;no(new Error('pdf.js failed to load'))};
+    document.head.appendChild(s)}));
+}
+async function renderResume(){
+  const url=CONFIG.resume||'Resume.pdf';
+  rvb.innerHTML='<p class="mono dim" style="text-align:center;margin:30px 0">Loading resume...</p>';
+  try{
+    await loadPdfJs();
+    const pdf=await pdfjsLib.getDocument(url).promise;
+    rvb.innerHTML='';
+    for(let n=1;n<=pdf.numPages;n++){
+      const page=await pdf.getPage(n),box=document.createElement('div');box.className='rvpg';rvb.appendChild(box);
+      const w=box.clientWidth||rvb.clientWidth,k=w/page.getViewport({scale:1}).width,
+            dpr=Math.min(window.devicePixelRatio||1,2),vp=page.getViewport({scale:k*dpr}),cs=page.getViewport({scale:k}),
+            cn=document.createElement('canvas');
+      cn.width=vp.width;cn.height=vp.height;box.appendChild(cn);
+      await page.render({canvasContext:cn.getContext('2d'),viewport:vp}).promise;
+      (await page.getAnnotations()).forEach(a=>{
+        if(a.subtype!=='Link'||!a.url)return;
+        const r=cs.convertToViewportRectangle(a.rect),x=Math.min(r[0],r[2]),y=Math.min(r[1],r[3]),
+              aw=Math.abs(r[2]-r[0]),ah=Math.abs(r[3]-r[1]),l=document.createElement('a');
+        l.href=a.url;l.target='_blank';l.rel='noopener';l.setAttribute('aria-label','Open link');
+        l.style.cssText=`left:${x/cs.width*100}%;top:${y/cs.height*100}%;width:${aw/cs.width*100}%;height:${ah/cs.height*100}%`;
+        box.appendChild(l)});
+    }
+    rvDone=true;
+  }catch(err){
+    rvb.innerHTML=`<div class="rvfail"><p class="mono dim">The preview could not load here.</p><a class="btn" href="${url}" target="_blank" rel="noopener">Open PDF in a new tab</a></div>`;
+  }
+}
+function rvOpen(){
+  rv.classList.add('on');document.documentElement.classList.add('rv-open');
+  history.pushState({rv:1},'');rvb.scrollTop=0;
+  if(!rvDone)renderResume();
+  $('#rvBack').focus();
+}
+function rvClose(fromPop){
+  if(!rv.classList.contains('on'))return;
+  rv.classList.remove('on');document.documentElement.classList.remove('rv-open');
+  if(!fromPop&&history.state&&history.state.rv)history.back();
+}
+$('#viewResume').onclick=rvOpen;
+$('#rvBack').onclick=()=>rvClose();
+rv.addEventListener('click',e=>{if(e.target===rv)rvClose()});
+addEventListener('popstate',()=>rvClose(true));
+addEventListener('keydown',e=>{if(e.key==='Escape')rvClose()});
 
 /* Clicks */
 let likes=+store.get('likes')||0;$('#like').textContent='❤ '+likes;
