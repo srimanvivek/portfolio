@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects | Vivek</title>
+<meta name="description" content="Robots, drones, IoT systems and electronics built by Vivek, explored as a journey through space.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="project.css">
+
+<!-- =====================================================================
+  STEP 1 FOR YOU: PUT YOUR PICTURE NAMES HERE (everything is in this block)
+
+  How it works:
+  - Copy your photos into a folder called  images  next to this file.
+  - Replace every name below with the real file name of your photo.
+  - You can add more names to a "more" list, or remove some. Each name = one small
+    picture inside that project's card.  "main" = the big picture beside the card.
+  - Until a file exists, the page shows hero picture (vivek.png) instead, so nothing breaks.
+  - Pictures keep their real shape (no cropping), so any size is fine.
+===================================================================== -->
+<script>
+window.SITE = {
+  portfolio: "index.html",                      /* "Back to portfolio" goes here */
+  email: "srimanvivek@gmail.com",               /* "Contact Vivek" and feedback fallback */
+  web3formsKey: "76706314-d93a-4d8a-ad1a-676b2dcc36ca"  /* same free key as your "Let's talk" form, so feedback arrives in your email */
+};
+window.PHOTOS = {
+  hero: "vivek.png",                            /* your cut-out photo for the opening scene */
+
+  gallery: [                                    /* "Lab moments" ring: one name per photo (add or remove freely) */
+    "images/lab1.jpg",  "images/lab2.jpg",  "images/lab3.jpg",  "images/lab4.jpg",
+    "images/lab5.jpg",  "images/lab6.jpg",  "images/lab7.jpg",  "images/lab8.jpg",
+    "images/lab9.jpg",  "images/lab10.jpg", "images/lab11.jpg", "images/lab12.jpg",
+    "images/lab13.jpeg",  "images/lab14.jpg",  "images/lab15.jpg",  "images/lab16.jpg",
+    "images/lab17.jpg",  "images/lab18.jpg",  "images/lab19.jpg",  "images/lab20.jpg",
+    "images/lab21.jpg",  "images/lab22.jpg", "images/lab23.jpg", "images/lab24.jpg", "images/lab25.jpg"
+  ],
+
+  projects: {
+    "destiny":    { main: "images/destiny1.jpg",  more: ["images/destiny2.jpg","images/destiny3.jpg","images/destiny4.jpg","images/destiny5.jpg","images/destiny6.jpg","images/destiny7.jpg","images/destiny8.jpg","images/destiny9.jpg"] },
+    "agri-system":{ main: "images/agri1.jpg", more: ["images/agri2.jpg","images/agri3.jpg","images/agri4.jpg"] },
+    "rover-lora": { main: "images/rover1.jpg", more: ["images/rover2.jpg","images/rover3.jpg"] },
+    "smart-room": { main: "images/room.jpg" },
+    "nrf-box":    { main: "images/nrf1.jpeg",   more: ["images/nrf2.jpeg","images/nrf3.jpeg","images/nrf4.jpeg"] },
+    "diwali-car": { main: "images/diwali1.jpg", more: ["images/diwali2.jpg","images/diwali3.png","images/diwali4.jpg","images/diwali5.jpg"] },
+    "eco-sort":   { main: "images/eco.jpg" },
+    "gas-shield": { main: "images/gas1.jpg", more: ["images/gas2.png","images/gas3.jpg","images/gas4.jpg"] },
+    "agri-bot":   { main: "images/agribot1.jpg",  more: ["images/agribot2.jpg","images/agribot3.jpg"] },
+    "rover-arm":  { main: "images/roverarm1.jpg", more: ["images/roverarm2.jpg","images/roverarm3.jpg","images/roverarm4.jpg","images/roverarm5.jpeg","images/roverarm6.jpeg"] },
+    "hexacopter": { main: "images/hexacopter1.jpg", more: ["images/hexacopter2.jpg","images/hexacopter3.jpg"] },
+    "distance":   { main: "images/distance1.jpeg",  more: ["images/distance2.jpeg"] }
+  }
+};
+</script>
+</head>
+<body>
+<div class="sky"></div>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="deep" id="deep" aria-hidden="true"></div>
+<canvas id="spacec" aria-hidden="true"></canvas>
+<div class="stage"><div class="world" id="world"></div></div>
+
+<section class="hero" id="hero">
+  <canvas id="pc" aria-hidden="true"></canvas>
+  <div class="beam"></div><div class="halo"></div><div class="flare"></div>
+  <div class="pw" id="pw"><img class="photo" id="photo" alt="Vivek"><div class="scan" id="scan"></div></div>
+  <div class="sub"><p>Things I built, explored like a universe.</p><small>Scroll to enter</small></div>
+</section>
+
+<header class="nav">
+  <div class="navl">
+    <a class="nb" href="index.html" id="backlink" aria-label="Back to portfolio">
+      <svg class="emb" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="6" fill="none" stroke="#eaf1ff" stroke-width="1.6"/><ellipse cx="20" cy="20" rx="16" ry="6" fill="none" stroke="#5fe3ff" stroke-opacity=".7" stroke-width="1" transform="rotate(-28 20 20)"/><g class="o"><circle cx="35" cy="20" r="2.4" fill="#5fe3ff"/></g></svg>
+      <span>Portfolio</span>
+    </a>
+    <button class="nb" id="homebtn" type="button" aria-label="Go to the start of this page"><b aria-hidden="true">&#8962;</b><span>Home</span></button>
+  </div>
+  <div class="navr">
+    <button class="pbtn" id="pbtn" aria-expanded="false" aria-controls="menu" type="button">Projects</button>
+    <button class="pbtn ic" id="helpbtn" aria-haspopup="dialog" aria-label="Help and feedback" type="button">?</button>
+  </div>
+</header>
+
+<div class="menu" id="menu" hidden></div>
+<div class="tele" id="tele" aria-hidden="true"></div>
+<div class="lbl" id="lbl"></div>
+<div class="hint" id="hint" aria-hidden="true">Scroll to travel &darr;</div>
+<canvas class="radar" id="radar" width="124" height="124" title="Mission map: tap a dot to travel" aria-hidden="true"></canvas>
+<div class="toast" id="toast" role="status"></div>
+<div class="pad" id="pad"></div>
+
+<div id="help" role="dialog" aria-modal="true" aria-labelledby="helptitle">
+  <div class="hbg" id="hbg"></div>
+  <div class="hbox">
+    <button class="hx" id="hx" type="button" aria-label="Close help">&#10005;</button>
+    <h2 id="helptitle" class="t">Help</h2>
+    <div class="htabs" role="tablist">
+      <button type="button" role="tab" id="tab-how" aria-selected="true" aria-controls="pane-how">How to explore</button>
+      <button type="button" role="tab" id="tab-fb" aria-selected="false" aria-controls="pane-fb">Feedback</button>
+    </div>
+    <div class="hpane" id="pane-how" role="tabpanel" aria-labelledby="tab-how">
+      <ul class="hl">
+        <li><b>Travel</b>Scroll (mouse wheel, or swipe on a phone) to fly forward through space. Scroll back to return.</li>
+        <li><b>Jump</b>Use the <em>Projects</em> button to fly straight to any project, or tap a dot on the small map at the bottom-right.</li>
+        <li><b>Open a card</b>Click or tap a project card to open it and read everything. Press the &#10005; to send it back.</li>
+        <li><b>Pictures</b>Click or tap any picture to see it big. Press the &#10005; to close it.</li>
+        <li><b>Home</b>The <em>Home</em> button flies back to the start of this page. <em>Portfolio</em> goes back to my main portfolio.</li>
+        <li><b>Slow device?</b>Open <em>Projects</em> and switch on <em>Lite mode</em> for a lighter, smoother page.</li>
+        <li><b>Keyboard</b>Tab and Enter work everywhere. Esc closes any window.</li>
+      </ul>
+    </div>
+    <form class="hpane" id="pane-fb" role="tabpanel" aria-labelledby="tab-fb" hidden>
+      <p class="hnote">Tell me what you liked, what felt confusing, or what to improve. Your name is optional, so you can stay anonymous.</p>
+      <label for="fbname">Name (optional)</label>
+      <input id="fbname" name="name" type="text" maxlength="60" autocomplete="name" placeholder="Anonymous">
+      <label for="fbmsg">Your feedback</label>
+      <textarea id="fbmsg" name="message" rows="5" maxlength="1500" required placeholder="Type here..."></textarea>
+      <div class="acts"><button class="btn" type="submit" id="fbsend">Send feedback</button></div>
+      <p class="hnote" id="fbstatus" role="status"></p>
+    </form>
+  </div>
+</div>
+
+<div id="cx" role="dialog" aria-modal="true" aria-label="Project details"><div class="cxbg" id="cxbg"></div><div class="cxbox" id="cxbox"><div class="cxin" id="cxin"></div><button class="cxx" id="cxx" type="button" aria-label="Close details">&#10005;</button></div></div>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Enlarged photo"><div class="lbbg" id="lbbg"></div><div class="lbbox" id="lbbox"><img id="lbimg" alt=""><button class="lbx" id="lbx" type="button" aria-label="Close photo">&#10005;</button></div></div>
+
+<script src="project.js"></script>
+</body>
+</html>
