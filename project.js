@@ -176,9 +176,10 @@ function expandedHTML(s){const p=s.p,more=moreOf(p);
  return `<div class="st"><i></i>Stop ${s.n} · ${esc(p.cat)} · ${p.year}</div><h2 class="t">${esc(p.title)}</h2>${award(p)}<div class="cxgrid"><div>${IMG(mainOf(p),p.title+" main photo",'class="xm"')}${more.length?`<div class="xthumbs">${more.map(src=>IMG(src,p.title+" photo")).join("")}</div>`:""}</div><div><div class="sec"><h3>Overview</h3><p>${esc(p.text)}</p><p>${esc(p.extra)}</p></div><div class="sec"><h3>How it works</h3><ol class="steps">${p.how.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div><div class="sec"><h3>Highlights</h3><ul>${p.points.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div></div><div class="sec"><h3>Specs</h3><dl class="specs">${Object.entries(p.specs).map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl></div><div class="sec"><h3>Tech used</h3><div class="chips">${p.tech.map(x=>`<span>${esc(x)}</span>`).join("")}</div></div>${p.link?`<div class="acts" style="margin-top:14px"><a class="btn" href="${esc(p.link)}" target="_blank" rel="noopener">Open the project site</a></div>`:""}`;}
 function chartHTML(){const mxn=Math.max(...YEARS.map(a=>a.n.length));return `<div class="chart"><p class="meta">Projects per year · tap a bar</p><div class="bars">${YEARS.map(a=>`<button class="bar" type="button" aria-pressed="false" data-y="${a.y}" aria-label="${a.y}: ${a.n.length} projects"><b>${a.n.length}</b><i style="--h:${a.n.length/mxn*100}%"></i><span>${a.y}</span></button>`).join("")}</div><p class="chartnote">Tap a bar to see that year's projects.</p></div>`;}
 function pickBar(b){const ch=b.closest(".chart");ch.querySelectorAll(".bar").forEach(x=>x.setAttribute("aria-pressed",x===b));const y=YEARS.find(a=>a.y===b.dataset.y);ch.querySelector(".chartnote").textContent=`${y.y}: ${y.n.join(", ")}`;}
+const GITHUB="https://github.com/srimanvivek";
 const COUNTERS=`<div class="counters"><div><b>${P.length}</b><span>projects built</span></div><div><b>9+</b><span>websites live</span></div><div><b>1st</b><span>district seminar</span></div></div>`;
-function endHTML(){return `<div class="cin"><div class="st"><i></i>In brief</div><h2 class="t">Beyond the projects</h2><div class="body">${COUNTERS}${chartHTML()}<p class="note">This is only an overview. For more details, please contact Vivek.</p><div class="acts"><button class="btn xp" type="button">Open</button><a class="btn ghost" href="${CONTACT}">Contact Vivek</a></div></div></div>`;}
-function endExpanded(){return `<div class="st"><i></i>In brief</div><h2 class="t">Beyond the projects</h2>${COUNTERS}<div class="cxgrid"><div>${chartHTML()}</div><div><div class="sec"><h3>Websites</h3><p>I have built 9+ websites so far, and all of them are live on the internet. Some are private surprises for friends, so they are not shown here. My portfolio is the one you came from.</p></div><div class="sec"><h3>District Science Seminar</h3><p>1st place, in a team of 2, with a presentation on the pros and cons of AI.</p></div><div class="sec"><h3>More</h3><ul><li>${P.length} projects from ${YEARS[0].y} to ${YEARS[YEARS.length-1].y}, from sports measuring to highway charging</li><li>Prizes at school, district and all-India level</li><li>Boards used: Arduino, ESP32, ESP8266, STM32, Raspberry Pi Pico and Pi 5</li></ul></div></div></div><p class="note">This is only an overview. For more details, please contact Vivek.</p><div class="acts"><a class="btn" href="${CONTACT}">Contact Vivek</a><a class="btn ghost" href="${esc(SITE.portfolio)}">Back to portfolio</a></div>`;}
+function endHTML(){return `<div class="cin"><div class="st"><i></i>In brief</div><h2 class="t">Beyond the projects</h2><div class="body">${COUNTERS}${chartHTML()}<p class="note">Some of my websites are confidential. The ones I can share are public on my GitHub.</p><p class="note">This is only an overview. For more details, please contact Vivek.</p><div class="acts"><button class="btn xp" type="button">Open</button><a class="btn ghost" href="${GITHUB}" target="_blank" rel="noopener">GitHub</a><a class="btn ghost" href="${CONTACT}">Contact Vivek</a></div></div></div>`;}
+function endExpanded(){return `<div class="st"><i></i>In brief</div><h2 class="t">Beyond the projects</h2>${COUNTERS}<div class="cxgrid"><div>${chartHTML()}</div><div><div class="sec"><h3>Websites</h3><p>I have built 9+ websites so far, and all of them are live on the internet. Some are confidential, including private surprises for friends, so they cannot be shown here. The ones I can share are public on my GitHub profile. My portfolio is the one you came from.</p><div class="acts"><a class="btn ghost" href="${GITHUB}" target="_blank" rel="noopener">Visit github.com/srimanvivek</a></div></div><div class="sec"><h3>District Science Seminar</h3><p>1st place, in a team of 2, with a presentation on the pros and cons of AI.</p></div><div class="sec"><h3>More</h3><ul><li>${P.length} projects from ${YEARS[0].y} to ${YEARS[YEARS.length-1].y}, from sports measuring to highway charging</li><li>Prizes at school, district and all-India level</li><li>Boards used: Arduino, ESP32, ESP8266, STM32, Raspberry Pi Pico and Pi 5</li></ul></div></div></div><p class="note">This is only an overview. For more details, please contact Vivek.</p><div class="acts"><a class="btn" href="${CONTACT}">Contact Vivek</a><a class="btn ghost" href="${esc(SITE.portfolio)}">Back to portfolio</a></div>`;}
 
 /* ---------- build the world ---------- */
 function mk(cls,html,o){const el=document.createElement("div");el.className="it "+cls;el.style.display="none";if(html)el.innerHTML=html;world.appendChild(el);const it={el,mode:"stand",x:0,z:0,y:0,rot:0,st:0,k:1,off:true,pulse:true,...o};it.hits=[...el.querySelectorAll("img[data-zoom],a.btn,.xp,.bar")];items.push(it);return it;}
@@ -421,13 +422,40 @@ let cq=0,lastCur=0;addEventListener("pointermove",e=>{if(cq||lbSrc||cxOpen||help
 /* ---------- enlarge a picture / open a card ---------- */
 const lb=$("lb"),lbBox=$("lbbox"),lbImg=$("lbimg");let lbSrc=null;
 function setBox(b,r){b.style.left=r.left+"px";b.style.top=r.top+"px";b.style.width=r.width+"px";b.style.height=r.height+"px";}
+/* arrows: a project's photos stay inside that project; Lab moments go round forever */
+const lbPrev=$("lbprev"),lbNext=$("lbnext");let lbSet=[],lbAt=0,lbLoop=false,lbReq=0;
+function setOf(el){
+ if(el.closest(".gcard"))return{list:GAL,at:Math.max(0,(parseInt(el.alt.replace(/\D/g,""),10)||1)-1),loop:true};
+ const p=P.find(x=>el.alt===x.title+" photo"||el.alt===x.title+" main photo");
+ if(!p)return{list:[el.getAttribute("src")],at:0,loop:false};
+ const list=[...new Set([mainOf(p),...moreOf(p)])];
+ return{list,at:Math.max(0,list.indexOf(el.getAttribute("src"))),loop:false};
+}
+function arrows(){
+ lbPrev.hidden=lbNext.hidden=lbSet.length<2;
+ lbPrev.disabled=!lbLoop&&lbAt===0;lbNext.disabled=!lbLoop&&lbAt===lbSet.length-1;
+}
+function fit(img){
+ const ar=(img.naturalWidth||567)/(img.naturalHeight||1009);let h=innerHeight*.84,w=h*ar;if(w>innerWidth*.88){w=innerWidth*.88;h=w/ar;}
+ return{left:(innerWidth-w)/2,top:(innerHeight-h)/2,width:w,height:h};
+}
+function step(d){
+ if(!lbSrc||!lb.classList.contains("show")||lbSet.length<2)return;
+ let n=lbAt+d;if(lbLoop)n=(n+lbSet.length)%lbSet.length;else if(n<0||n>=lbSet.length)return;
+ lbAt=n;arrows();const req=++lbReq,img=new Image();
+ const show=()=>{if(req!==lbReq||!lb.classList.contains("show"))return;lbImg.src=img.src;setBox(lbBox,fit(img));};
+ img.onload=show;img.onerror=()=>{img.onerror=null;img.src=HERO;};img.src=lbSet[n];
+}
+lbPrev.onclick=()=>step(-1);lbNext.onclick=()=>step(1);
+let tx=null,ty=0;
+lb.addEventListener("touchstart",e=>{tx=e.touches.length===1?e.touches[0].clientX:null;ty=e.touches[0].clientY;},{passive:true});
+lb.addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))step(dx<0?1:-1);},{passive:true});
 function openZoom(el){
- if(lbSrc)return;lbSrc=el;const r=el.getBoundingClientRect();
+ if(lbSrc)return;lbSrc=el;const s=setOf(el);lbSet=s.list;lbAt=s.at;lbLoop=s.loop;lbReq++;arrows();const r=el.getBoundingClientRect();
  lbImg.src=el.currentSrc||el.src;lbImg.alt=el.alt||"";
  lbBox.style.transition="none";setBox(lbBox,r);lbBox.offsetWidth;lbBox.style.transition="";
  lb.className="on";el.style.visibility="hidden";document.body.style.overflow="hidden";
- const ar=(el.naturalWidth||567)/(el.naturalHeight||1009);let h=innerHeight*.84,w=h*ar;if(w>innerWidth*.88){w=innerWidth*.88;h=w/ar;}
- requestAnimationFrame(()=>requestAnimationFrame(()=>{lb.classList.add("show");setBox(lbBox,{left:(innerWidth-w)/2,top:(innerHeight-h)/2,width:w,height:h});$("lbx").focus({preventScroll:true});}));
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{lb.classList.add("show");setBox(lbBox,fit(el));$("lbx").focus({preventScroll:true});}));
 }
 function closeZoom(){
  if(!lbSrc)return;const src=lbSrc;lb.classList.remove("show");setBox(lbBox,src.getBoundingClientRect());
@@ -450,6 +478,7 @@ function closeCard(){
 $("cxx").onclick=closeCard;$("cxbg").onclick=closeCard;
 document.addEventListener("keydown",e=>{
  if(e.key==="Escape"){if(lbSrc)closeZoom();else if(cxOpen)closeCard();else if(helpOpen)closeHelp();else{setMenu(false);pbtn.focus();}}
+ else if(lbSrc&&(e.key==="ArrowLeft"||e.key==="ArrowRight")){e.preventDefault();step(e.key==="ArrowLeft"?-1:1);}
  else if((e.key==="Enter"||e.key===" ")&&document.activeElement&&document.activeElement.matches&&document.activeElement.matches("img[data-zoom]")){e.preventDefault();openZoom(document.activeElement);}
 });
 
