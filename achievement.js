@@ -6,7 +6,7 @@ const WEB3FORMS_KEY="76706314-d93a-4d8a-ad1a-676b2dcc36ca"; // your Web3Forms ac
 // Each line = one achievement. 1st photo is the big one. Add or remove names freely.
 const PHOTOS={
  a1:["achivement/1.jpg","achivement/2.jpg","achivement/3.jpeg","achivement/4.jpg","achivement/5.jpeg","achivement/6.jpeg","achivement/7.jpeg","achivement/8.png","achivement/9.jpg"],
- a2:["achivement/10.jpg","achivement/11.jpg","achivement/12.jpg","achivement/13.jpg"],
+ a2:["achivement/10.jpg","achivement/11.jpg","achivement/12.jpg","achivement/13.jpeg"],
  a3:["achivement/14.jpg","achivement/15.jpg"],
  a4:["achivement/20.jpg","achivement/21.jpg","achivement/22.jpg","achivement/23.jpg"],
  a5:["achivement/24.jpeg","achivement/25.jpg","achivement/26.jpg","achivement/27.jpg","achivement/28.jpg"],
