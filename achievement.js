@@ -205,7 +205,8 @@ sb.onclick=()=>au.paused?au.play().then(()=>sb.textContent='🔊 Sound on').catc
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)],src=s=>s||DEFAULT_PHOTO;
 
 $('#form').onsubmit=async e=>{e.preventDefault();const f=e.target,s=$('#status');s.textContent='Sending...';
- try{const d=new FormData(f);d.append('access_key',WEB3FORMS_KEY);const j=await(await fetch('https://api.web3forms.com/submit',{method:'POST',body:d})).json();
+ try{const d=new FormData(f);d.append('access_key',WEB3FORMS_KEY); d.append('subject','New message from my Achievements page');
+d.append('from_name','Vivek Achievements Page');const j=await(await fetch('https://api.web3forms.com/submit',{method:'POST',body:d})).json();
   s.textContent=j.success?'Message sent. Thank you!':'Not sent: '+j.message;if(j.success)f.reset()}catch{s.textContent='Not sent. Check your internet and try again.'}};
 
 })();
