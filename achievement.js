@@ -14,7 +14,7 @@ const PHOTOS={
  a7:["achivement/31.jpg","achivement/32.jpeg","achivement/33.jpg","achivement/34.jpg","achivement/35.jpg"],
 };
 // Photos hanging on the thread in Moments
-const MOMENTS=["","achivement/40.jpg","achivement/41.jpg","achivement/42.jpg","achivement/43.jpg","achivement/44.jpg","achivement/45.jpeg","achivement/46.jpeg","achivement/47.jpeg","achivement/48.jpg","achivement/49.jpg"];
+const MOMENTS=["","achivement/40.jpg","achivement/41.jpg","achivement/62.jpg","achivement/43.jpg","achivement/44.jpg","achivement/45.jpeg","achivement/46.jpeg","achivement/47.jpeg","achivement/48.jpg","achivement/49.jpg"];
 // Words in the game
 const WORDS=["KEEP","BUILDING"];
 
